@@ -1,0 +1,307 @@
+@model IEnumerable<FeitoDosFez.Models.Fez>
+
+@{
+    ViewData["Title"] = "Feitos dos Fez";
+}
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg:        #0f0f0f;
+            --surface:   #1a1a1a;
+            --border:    #2a2a2a;
+            --accent:    #c8f135;
+            --accent2:   #f1c835;
+            --text:      #f0ede8;
+            --muted:     #888;
+            --radius:    12px;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* ── Header ── */
+        .page-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .page-title span {
+            color: var(--accent);
+        }
+
+        .btn-novo {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            background: var(--accent);
+            color: #0f0f0f;
+            font-family: 'Syne', sans-serif;
+            font-weight: 600;
+            font-size: .9rem;
+            padding: .65rem 1.4rem;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: background .2s, transform .15s;
+            white-space: nowrap;
+        }
+
+        .btn-novo:hover {
+            background: var(--accent2);
+            transform: translateY(-2px);
+        }
+
+        /* ── Counter strip ── */
+        .counter-strip {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .counter-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: .9rem 1.4rem;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .counter-label {
+            font-size: .72rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .counter-value {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.9rem;
+            color: var(--accent);
+            line-height: 1.1;
+        }
+
+        /* ── Table ── */
+        .table-wrapper {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            background: #111;
+            font-family: 'Syne', sans-serif;
+            font-size: .75rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            padding: .85rem 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background .15s;
+        }
+
+        tbody tr:last-child { border-bottom: none; }
+        tbody tr:hover { background: rgba(200, 241, 53, .04); }
+
+        tbody td {
+            padding: 1rem 1.2rem;
+            font-size: .92rem;
+            vertical-align: middle;
+        }
+
+        .td-id {
+            font-family: 'Syne', sans-serif;
+            font-weight: 600;
+            color: var(--muted);
+            width: 60px;
+        }
+
+        .td-feito {
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .td-data {
+            color: var(--muted);
+            font-size: .83rem;
+            white-space: nowrap;
+        }
+
+        .td-acoes {
+            width: 160px;
+            text-align: right;
+        }
+
+        .btn-acao {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            font-size: .78rem;
+            font-weight: 500;
+            padding: .38rem .85rem;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: all .15s;
+            margin-left: .3rem;
+        }
+
+        .btn-detalhes {
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+        .btn-detalhes:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-editar {
+            color: var(--accent2);
+            border-color: rgba(241, 200, 53, .25);
+        }
+
+        .btn-editar:hover {
+            background: rgba(241, 200, 53, .1);
+        }
+
+        .btn-excluir {
+            color: #f87171;
+            border-color: rgba(248, 113, 113, .2);
+        }
+
+        .btn-excluir:hover {
+            background: rgba(248, 113, 113, .1);
+        }
+
+        /* ── Empty state ── */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: .4;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: .95rem;
+        }
+
+        .empty-state a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .empty-state a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="page-header">
+        <h1 class="page-title">Feitos<br /><span>dos Fez</span></h1>
+        <a asp-action="Create" class="btn-novo">
+            ＋ Novo registro
+        </a>
+    </div>
+
+    <div class="counter-strip">
+        <div class="counter-card">
+            <div class="counter-label">Total de registros</div>
+            <div class="counter-value">@Model.Count()</div>
+        </div>
+        <div class="counter-card">
+            <div class="counter-label">Último cadastro</div>
+            <div class="counter-value" style="font-size:1.1rem; padding-top:.25rem; color:var(--text)">
+                @(Model.Any()
+                    ? Model.Max(f => f.dataCadastro).ToString("dd/MM/yyyy")
+                    : "—")
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="table-wrapper">
+            <div class="empty-state">
+                <div class="empty-icon">📋</div>
+                <p>Nenhum registro encontrado.<br />
+                   <a asp-action="Create">Crie o primeiro agora</a>.
+                </p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>O que foi feito</th>
+                        <th>Data de cadastro</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.OrderByDescending(f => f.dataCadastro))
+                    {
+                        <tr>
+                            <td class="td-id">@item.Id</td>
+                            <td class="td-feito">@item.OqueFoiFeito</td>
+                            <td class="td-data">@item.dataCadastro.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="td-acoes">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn-acao btn-detalhes" title="Detalhes">👁</a>
+                                <a asp-action="Edit"    asp-route-id="@item.Id" class="btn-acao btn-editar"   title="Editar">✏️</a>
+                                <a asp-action="Delete"  asp-route-id="@item.Id" class="btn-acao btn-excluir"  title="Excluir">🗑</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</body>
+</html>
