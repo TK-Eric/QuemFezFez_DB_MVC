@@ -145,3 +145,4 @@ C:\Users\39596123890\Desktop\FeitoDosFez\obj\Debug\net10.0\refint\FeitoDosFez.dl
 C:\Users\39596123890\Desktop\FeitoDosFez\obj\Debug\net10.0\FeitoDosFez.pdb
 C:\Users\39596123890\Desktop\FeitoDosFez\obj\Debug\net10.0\FeitoDosFez.genruntimeconfig.cache
 C:\Users\39596123890\Desktop\FeitoDosFez\obj\Debug\net10.0\ref\FeitoDosFez.dll
+C:\Users\39596123890\Desktop\FeitoDosFez\obj\Debug\net10.0\FeitoDosFez.sourcelink.json

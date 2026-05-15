@@ -1,307 +1,364 @@
-@model IEnumerable<FeitoDosFez.Models.Fez>
+@model List<FeitoDosFez.Models.Fez>
 
 @{
-    ViewData["Title"] = "Feitos dos Fez";
+    ViewData["Title"] = "🔥 HALL DOS FEITOS SUPREMO 🔥";
 }
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"]</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-    <style>
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<style>
+    body {
+        background: repeating-linear-gradient(
+            45deg,
+            #ffffff 0px, #ffffff 12px,
+            #fff8c5 12px, #fff8c5 24px
+        ) !important;
+        font-family: 'Comic Sans MS', 'Chalkboard SE', cursive !important;
+        min-height: 100vh;
+    }
 
-        :root {
-            --bg:        #0f0f0f;
-            --surface:   #1a1a1a;
-            --border:    #2a2a2a;
-            --accent:    #c8f135;
-            --accent2:   #f1c835;
-            --text:      #f0ede8;
-            --muted:     #888;
-            --radius:    12px;
-        }
+    .topo-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        padding-bottom: 1.2rem;
+        border-bottom: 3px dashed #f39c12;
+    }
 
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'DM Sans', sans-serif;
-            min-height: 100vh;
-            padding: 2rem 1.5rem 4rem;
-        }
+    .titulo-epico {
+        font-size: 2.8rem;
+        font-weight: 900;
+        color: #6a0dad;
+        text-shadow: 3px 3px 0 #e74c3c, 6px 6px 0 #f39c12;
+        display: inline-block;
+        animation: tremor 0.08s infinite;
+        line-height: 1.1;
+    }
 
-        /* ── Header ── */
-        .page-header {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-bottom: 2.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid var(--border);
-        }
+    @@keyframes tremor {
+        0%   { transform: rotate(-2deg) translate(0,    0); }
+        25%  { transform: rotate(-1deg) translate(1px,  1px); }
+        75%  { transform: rotate(-3deg) translate(-1px, 1px); }
+        100% { transform: rotate(-2deg) translate(0,    0); }
+    }
 
-        .page-title {
-            font-family: 'Syne', sans-serif;
-            font-weight: 800;
-            font-size: clamp(2rem, 5vw, 3.2rem);
-            line-height: 1;
-            letter-spacing: -0.02em;
-        }
+    .subtitulo {
+        font-size: 0.78rem;
+        color: #999;
+        margin-top: 5px;
+        letter-spacing: 1px;
+    }
 
-        .page-title span {
-            color: var(--accent);
-        }
+    .topo-acoes {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-top: 8px;
+    }
 
-        .btn-novo {
-            display: inline-flex;
-            align-items: center;
-            gap: .45rem;
-            background: var(--accent);
-            color: #0f0f0f;
-            font-family: 'Syne', sans-serif;
-            font-weight: 600;
-            font-size: .9rem;
-            padding: .65rem 1.4rem;
-            border-radius: 999px;
-            text-decoration: none;
-            transition: background .2s, transform .15s;
-            white-space: nowrap;
-        }
+    .btn-cadastro-louco {
+        background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #ff6b6b);
+        background-size: 300%;
+        animation: arco-iris 1.8s infinite linear;
+        border: none;
+        font-size: 1rem;
+        font-weight: 900;
+        font-family: 'Comic Sans MS', cursive !important;
+        padding: 10px 22px;
+        border-radius: 999px;
+        color: white !important;
+        text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: transform 0.15s;
+        white-space: nowrap;
+    }
+    .btn-cadastro-louco:hover {
+        transform: scale(1.18) rotate(4deg);
+        color: white !important;
+        text-decoration: none;
+    }
+    @@keyframes arco-iris {
+        0%   { background-position: 0%; }
+        100% { background-position: 300%; }
+    }
 
-        .btn-novo:hover {
-            background: var(--accent2);
-            transform: translateY(-2px);
-        }
+    .contador-topo {
+        background: #2d3436;
+        color: #fdcb6e;
+        border-radius: 10px;
+        padding: 8px 18px;
+        font-size: 0.9rem;
+        font-weight: bold;
+        white-space: nowrap;
+    }
 
-        /* ── Counter strip ── */
-        .counter-strip {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
+    .banner-shitpost {
+        background: #e74c3c;
+        color: white;
+        font-family: 'Comic Sans MS', cursive !important;
+        font-weight: bold;
+        font-size: 0.88rem;
+        padding: 7px 0;
+        margin-bottom: 2rem;
+        border-radius: 8px;
+        overflow: hidden;
+        white-space: nowrap;
+        border: 2px dashed #c0392b;
+    }
 
-        .counter-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: .9rem 1.4rem;
-            flex: 1;
-            min-width: 0;
-        }
+    .gifs-center {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 1.8rem;
+    }
+    .gifs-center img {
+        border-radius: 8px;
+        border: 2px solid #dfe6e9;
+    }
 
-        .counter-label {
-            font-size: .72rem;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
+    .tabela-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 14px;
+        border: 3px solid #dfe6e9;
+        box-shadow: 6px 6px 0 #f39c12, 10px 10px 0 #e74c3c;
+        margin-bottom: 2rem;
+    }
 
-        .counter-value {
-            font-family: 'Syne', sans-serif;
-            font-weight: 800;
-            font-size: 1.9rem;
-            color: var(--accent);
-            line-height: 1.1;
-        }
+    .table-do-caos {
+        width: 100%;
+        min-width: 680px;
+        border-collapse: collapse;
+        margin-bottom: 0 !important;
+    }
 
-        /* ── Table ── */
-        .table-wrapper {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            overflow: hidden;
-        }
+    .table-do-caos thead tr {
+        background: linear-gradient(90deg, #1a1a2e, #0f3460, #1a1a2e);
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
+    .table-do-caos th {
+        color: #e94560;
+        font-family: 'Comic Sans MS', cursive !important;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 14px 18px;
+        white-space: nowrap;
+        border: none !important;
+    }
 
-        thead th {
-            background: #111;
-            font-family: 'Syne', sans-serif;
-            font-size: .75rem;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            color: var(--muted);
-            padding: .85rem 1.2rem;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
-        }
+    .table-do-caos td {
+        font-family: 'Comic Sans MS', cursive !important;
+        font-size: 0.93rem;
+        padding: 12px 18px;
+        vertical-align: middle;
+        border-bottom: 1px solid #f0f0f0 !important;
+        background: white;
+    }
 
-        tbody tr {
-            border-bottom: 1px solid var(--border);
-            transition: background .15s;
-        }
+    .table-do-caos tbody tr:hover td {
+        background: #fffde7 !important;
+    }
 
-        tbody tr:last-child { border-bottom: none; }
-        tbody tr:hover { background: rgba(200, 241, 53, .04); }
+    .badge-feito {
+        background: #6c5ce7;
+        color: white;
+        border-radius: 999px;
+        padding: 3px 12px;
+        font-size: 0.82rem;
+        font-weight: bold;
+    }
 
-        tbody td {
-            padding: 1rem 1.2rem;
-            font-size: .92rem;
-            vertical-align: middle;
-        }
+    .btn-excluir-terror {
+        background: #e74c3c;
+        color: white;
+        border: 2px dashed #c0392b;
+        font-family: 'Comic Sans MS', cursive !important;
+        font-weight: bold;
+        border-radius: 8px;
+        padding: 5px 14px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: all 0.15s;
+        white-space: nowrap;
+    }
+    .btn-excluir-terror:hover {
+        background: #c0392b;
+        transform: rotate(-6deg) scale(1.12);
+        box-shadow: 0 0 14px #e74c3c;
+    }
 
-        .td-id {
-            font-family: 'Syne', sans-serif;
-            font-weight: 600;
-            color: var(--muted);
-            width: 60px;
-        }
+    .alerta-vazio {
+        border: 4px dashed #f39c12;
+        border-radius: 16px;
+        background: #fffde7;
+        padding: 2.5rem;
+        text-align: center;
+        font-family: 'Comic Sans MS', cursive !important;
+        animation: pulsa 1.4s ease-in-out infinite;
+    }
+    @@keyframes pulsa {
+        0%, 100% { transform: scale(1); }
+        50%       { transform: scale(1.02); }
+    }
 
-        .td-feito {
-            color: var(--text);
-            line-height: 1.5;
-        }
+    .horas-absurdas {
+        color: #e74c3c;
+        font-weight: 900;
+        animation: pisca 0.5s infinite;
+    }
+    @@keyframes pisca {
+        0%, 100% { opacity: 1; }
+        50%       { opacity: 0.2; }
+    }
 
-        .td-data {
-            color: var(--muted);
-            font-size: .83rem;
-            white-space: nowrap;
-        }
+    .rodape-loucura {
+        text-align: center;
+        color: #b2bec3;
+        font-size: 0.78rem;
+        font-family: 'Comic Sans MS', cursive;
+        padding-top: 1rem;
+        border-top: 2px dashed #dfe6e9;
+        margin-top: 0.5rem;
+    }
 
-        .td-acoes {
-            width: 160px;
-            text-align: right;
-        }
+    .gif-fixo {
+        position: fixed;
+        z-index: 9999;
+        pointer-events: none;
+    }
+    .gif-fixo img { border-radius: 8px; opacity: 0.88; }
+</style>
 
-        .btn-acao {
-            display: inline-flex;
-            align-items: center;
-            gap: .3rem;
-            font-size: .78rem;
-            font-weight: 500;
-            padding: .38rem .85rem;
-            border-radius: 6px;
-            text-decoration: none;
-            border: 1px solid transparent;
-            transition: all .15s;
-            margin-left: .3rem;
-        }
+@* ===== GIFs FIXOS NOS CANTOS ===== *@
+<div class="gif-fixo" style="bottom: 16px; right: 16px;">
+    <img src="https://media.giphy.com/media/wbcMnfHqOJX9K/giphy.gif" width="110" alt="nyan cat" />
+</div>
+<div class="gif-fixo" style="bottom: 16px; left: 16px;">
+    <img src="https://media.giphy.com/media/QMHoU66sBXqqLqYvGO/giphy.gif" width="105" alt="this is fine" />
+</div>
 
-        .btn-detalhes {
-            color: var(--text);
-            border-color: var(--border);
-        }
+<div class="container-fluid px-4 mt-4">
 
-        .btn-detalhes:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .btn-editar {
-            color: var(--accent2);
-            border-color: rgba(241, 200, 53, .25);
-        }
-
-        .btn-editar:hover {
-            background: rgba(241, 200, 53, .1);
-        }
-
-        .btn-excluir {
-            color: #f87171;
-            border-color: rgba(248, 113, 113, .2);
-        }
-
-        .btn-excluir:hover {
-            background: rgba(248, 113, 113, .1);
-        }
-
-        /* ── Empty state ── */
-        .empty-state {
-            text-align: center;
-            padding: 4rem 1rem;
-        }
-
-        .empty-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            opacity: .4;
-        }
-
-        .empty-state p {
-            color: var(--muted);
-            font-size: .95rem;
-        }
-
-        .empty-state a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        .empty-state a:hover { text-decoration: underline; }
-    </style>
-</head>
-<body>
-
-    <div class="page-header">
-        <h1 class="page-title">Feitos<br /><span>dos Fez</span></h1>
-        <a asp-action="Create" class="btn-novo">
-            ＋ Novo registro
-        </a>
+    @* ===== MARQUEE DE TERROR ===== *@
+    <div class="banner-shitpost">
+        <marquee behavior="scroll" direction="left" scrollamount="7">
+            🔥 BEM VINDO AO FEITOSDOFEZ™ &nbsp;★&nbsp;
+            🐑 PELEGOS TRABALHANDO DESDE SEMPRE &nbsp;★&nbsp;
+            💀 SUPORTE TÉCNICO: NENHUM &nbsp;★&nbsp;
+            🚀 STATUS: FUNCIONANDO (POR MILAGRE DO EF CORE) &nbsp;★&nbsp;
+            😤 SE BUGOU NÃO É CULPA MINHA &nbsp;★&nbsp;
+            🏆 MELHOR SISTEMA DE FEITOS DO BAIRRO &nbsp;★&nbsp;
+            🔥 BEM VINDO AO FEITOSDOFEZ™
+        </marquee>
     </div>
 
-    <div class="counter-strip">
-        <div class="counter-card">
-            <div class="counter-label">Total de registros</div>
-            <div class="counter-value">@Model.Count()</div>
-        </div>
-        <div class="counter-card">
-            <div class="counter-label">Último cadastro</div>
-            <div class="counter-value" style="font-size:1.1rem; padding-top:.25rem; color:var(--text)">
-                @(Model.Any()
-                    ? Model.Max(f => f.dataCadastro).ToString("dd/MM/yyyy")
-                    : "—")
+    @* ===== TOPO ===== *@
+    <div class="topo-wrapper">
+        <div>
+            <div class="titulo-epico">⚡ HALL DOS FEITOS ⚡</div>
+            <div class="subtitulo">
+                sistema de feitos v69.420 &nbsp;—&nbsp; feito por quem fez, pra quem nunca vai usar
             </div>
         </div>
+        <div class="topo-acoes">
+            @if (Model != null && Model.Any())
+            {
+                <span class="contador-topo">💪 @Model.Count feito(s) no banco</span>
+            }
+            <a asp-controller="Fez" asp-action="Cadastro" class="btn-cadastro-louco">
+                ➕ REGISTRAR FAÇANHA
+            </a>
+        </div>
     </div>
 
-    @if (!Model.Any())
+    @* ===== GIFS DECORATIVOS ===== *@
+    <div class="gifs-center">
+        <img src="https://media.giphy.com/media/l0MYGb1LuZ3n7dRnO/giphy.gif"
+             width="85" alt="john travolta" title="cadê o feito??" />
+        <img src="https://media.giphy.com/media/LHZyixOnHwDDy/giphy.gif"
+             width="85" alt="doge" title="wow such feito very horas" />
+        <img src="https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif"
+             width="85" alt="michael scott" title="pelego do ano" />
+    </div>
+
+    @* ===== TABELA OU ESTADO VAZIO ===== *@
+    @if (Model == null || !Model.Any())
     {
-        <div class="table-wrapper">
-            <div class="empty-state">
-                <div class="empty-icon">📋</div>
-                <p>Nenhum registro encontrado.<br />
-                   <a asp-action="Create">Crie o primeiro agora</a>.
-                </p>
+        <div class="alerta-vazio">
+            <img src="https://media.giphy.com/media/YyKPbc5HHAVIM/giphy.gif"
+                 width="130" style="border-radius: 10px; margin-bottom: 1rem;" alt="nada aqui" /><br/>
+            <div style="font-size: 1.4rem; font-weight: bold; color: #e17055;">
+                NENHUM FEITO CADASTRADO, MANO. 💀
+            </div>
+            <div style="font-size: 0.95rem; color: #636e72; margin-top: 10px;">
+                os pelegos estão de folga? cadê as façanhas??<br/>
+                clica lá em cima e registra logo alguma coisa né<br/>
+                <strong style="color: #e74c3c;">não vou ficar esperando até 2032 não.</strong>
             </div>
         </div>
     }
     else
     {
-        <div class="table-wrapper">
-            <table>
+        <div class="tabela-wrapper">
+            <table class="table-do-caos">
                 <thead>
                     <tr>
-                        <th>#</th>
-                        <th>O que foi feito</th>
-                        <th>Data de cadastro</th>
-                        <th></th>
+                        <th>🆔 ID DO FEITO</th>
+                        <th>🐑 ID DO PELEGO</th>
+                        <th>📅 QUANDO O CARA FEZ</th>
+                        <th>🥵 ESFORÇO (h)</th>
+                        <th>☠️ SENTENÇA</th>
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach (var item in Model.OrderByDescending(f => f.dataCadastro))
+                    @foreach (var item in Model)
                     {
+                        var horas = item.EsforçoEmHoras;
+                        var emojiH = horas <= 2 ? "😴" : horas <= 5 ? "😤" : horas <= 8 ? "💀" : "🔥☠️🔥";
+                        var horasClass = horas > 10 ? "horas-absurdas" : "";
+
                         <tr>
-                            <td class="td-id">@item.Id</td>
-                            <td class="td-feito">@item.OqueFoiFeito</td>
-                            <td class="td-data">@item.dataCadastro.ToString("dd/MM/yyyy HH:mm")</td>
-                            <td class="td-acoes">
-                                <a asp-action="Details" asp-route-id="@item.Id" class="btn-acao btn-detalhes" title="Detalhes">👁</a>
-                                <a asp-action="Edit"    asp-route-id="@item.Id" class="btn-acao btn-editar"   title="Editar">✏️</a>
-                                <a asp-action="Delete"  asp-route-id="@item.Id" class="btn-acao btn-excluir"  title="Excluir">🗑</a>
+                            <td><span class="badge-feito">#@item.FeitoId</span></td>
+                            <td>🐑 Pelego <strong>@item.PelegoId</strong></td>
+                            <td>📅 @item.DataDeQuemFeFez.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @emojiH
+                                <strong class="@horasClass">@horas h</strong>
+                                @if (horas > 10)
+                                {
+                                    <span style="font-size:0.72rem; color:#e74c3c; display:block;">
+                                        isso é crime trabalhista
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                <form asp-controller="Fez" asp-action="Deletar" method="post"
+                                      onsubmit="return confirm('⚠️ ESPERA ESPERA ESPERA\n\nTEM CERTEZA que vai apagar o feito #@item.FeitoId??\n\nIsso SOME PRA SEMPRE, igual meu ex que foi buscar cigarro.\n\n😱 Confirma ou se arrepende depois.');">
+                                    <input type="hidden" name="id" value="@item.FeitoId" />
+                                    <button type="submit" class="btn-excluir-terror">
+                                        🗑️ DELETAR
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     }
                 </tbody>
             </table>
         </div>
+
+        <div class="rodape-loucura">
+            — fim dos registros. os pelegos agradecem. o banco de dados também. —<br/>
+            <span style="font-size: 0.7rem;">
+                powered by Entity Framework Core, Comic Sans MS e muito sofrimento
+            </span>
+        </div>
     }
 
-</body>
-</html>
+</div>
